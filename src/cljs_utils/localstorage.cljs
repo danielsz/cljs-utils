@@ -7,7 +7,7 @@
   (.setItem (.-localStorage js/window) key val))
 
 (defn get-item
-  "Returns value of `key' from browser's localStorage."
+  "Returns value of `key' from browser's localStorage. If value is not found, returns nil or not-found if provided."
   ([key]
    (.getItem (.-localStorage js/window) key))
   ([key not-found]

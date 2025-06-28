@@ -7,7 +7,7 @@
   (.setItem (.-sessionStorage js/window) key val))
 
 (defn get-item
-  "Returns value of `key' from browser's sessionStorage."
+  "Returns value of `key' from browser's sessionStorage. If value is not found, returns nil or not-found if provided."
   ([key]
    (.getItem (.-sessionStorage js/window) key))
   ([key not-found]

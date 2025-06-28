@@ -1,13 +1,19 @@
 (ns cljs-utils.core
   (:require [goog.events :as events]
-            [clojure.string :as string]
+            [clojure.string :as str]
             [cljs.core.async :as async :refer [<! >! put! take! chan]])
-  (:import [goog.Uri QueryData]))
+  (:import [goog Uri]
+           [goog.Uri QueryData]))
 
 (defn dev-mode?
-  "Return boolean if development mode, derived from non-standard port in window.location"
-  [port]
-  (= js/window.location.port (str port)))
+  "Return boolean if development mode"
+  ([]
+   (let [url (.parse Uri js/window.location)
+         domain (.getDomain url)]
+     (or (str/starts-with? domain "localhost") (str/ends-with? domain ".ngrok-free.app"))))
+  ([port]
+    (let [url (.parse Uri js/window.location)]
+      (or (dev-mode?) (= port (.getPort url)) ))))
 
 (defn by-id
   "Short-hand for document.getElementById(id)"
@@ -60,9 +66,9 @@
 
 (defn to-slug [str]
   (-> str
-     (string/split #"\s")
-     (#(string/join "-" %))
-     (string/lower-case)))
+     (str/split #"\s")
+     (#(str/join "-" %))
+     (str/lower-case)))
 
 (defn form-data [xs]
   (str (.createFromKeysValues QueryData (clj->js (keys xs)) (clj->js (vals xs)))))
