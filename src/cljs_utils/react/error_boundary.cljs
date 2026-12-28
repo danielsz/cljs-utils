@@ -1,5 +1,6 @@
 (ns cljs-utils.react.error-boundary
-  (:require [goog.object :as gobj]))
+  (:require [goog.object :as gobj]
+            [react :as react]))
 
 (defn error-boundary
   "Creates a React Error Boundary using direct JS interop.
@@ -13,7 +14,7 @@
         (fn [props]
           (this-as this
             ;; Call React.Component constructor
-            (.call js/React.Component this props)
+            (.call react/Component this props)
             ;; Initialize state
             (set! (.-state this) #js {:hasError false
                                       :error nil
@@ -23,7 +24,7 @@
 
         ;; Set up prototype chain
         _ (set! (.-prototype ErrorBoundary)
-                (js/Object.create (.-prototype js/React.Component)))
+                (js/Object.create (.-prototype react/Component)))
 
         ;; Add static getDerivedStateFromError method
         _ (set! (.-getDerivedStateFromError ErrorBoundary)
@@ -78,24 +79,24 @@
                         (if fallback-fn
                           (fallback-fn error error-info reset-fn)
                           ;; Default fallback UI
-                          (js/React.createElement
+                          (react/createElement
                             "div"
                             #js {:style #js {:padding "20px"
                                             :border "1px solid #ff6b6b"
                                             :borderRadius "4px"
                                             :backgroundColor "#ffe0e0"
                                             :color "#c92a2a"}}
-                            (js/React.createElement "h2" nil "Something went wrong")
-                            (js/React.createElement
+                            (react/createElement "h2" nil "Something went wrong")
+                            (react/createElement
                               "details" nil
-                              (js/React.createElement "summary" nil "Error details")
-                              (js/React.createElement
+                              (react/createElement "summary" nil "Error details")
+                              (react/createElement
                                 "pre"
                                 #js {:style #js {:whiteSpace "pre-wrap"
                                                 :fontSize "12px"
                                                 :marginTop "10px"}}
                                 (when error (str error))))
-                            (js/React.createElement
+                            (react/createElement
                               "button"
                               #js {:onClick reset-fn
                                    :style #js {:marginTop "10px"
@@ -120,16 +121,16 @@
         props #js {:children (if (= 1 (count children))
                               (first children)
                               (into-array children))}]
-    (js/React.createElement boundary-class props)))
+    (react/createElement boundary-class props)))
 
 (defn custom-fallback [error error-info reset-fn]
-  (js/React.createElement
+  (react/createElement
     "div"
     #js {:className "custom-error"}
-    (js/React.createElement "h1" nil "Custom Error UI")
-    (js/React.createElement "p" nil "Something went wrong!")
-    (js/React.createElement "button" #js {:onClick reset-fn} "Reset")
-    (js/React.createElement "pre" nil (str error))))
+    (react/createElement "h1" nil "Custom Error UI")
+    (react/createElement "p" nil "Something went wrong!")
+    (react/createElement "button" #js {:onClick reset-fn} "Reset")
+    (react/createElement "pre" nil (str error))))
 
 (defn make-error-boundary-class [default-options]
   (partial error-boundary default-options))
