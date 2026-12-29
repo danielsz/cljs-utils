@@ -1,5 +1,5 @@
 (ns cljs-utils.react.hooks
-  (:require [react :as react]))
+  (:require ["react" :as react]))
 
 (defn useLens
   [a f]

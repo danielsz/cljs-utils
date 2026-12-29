@@ -1,6 +1,6 @@
 (ns cljs-utils.react.error-boundary
   (:require [goog.object :as gobj]
-            [react :as react]))
+            ["react" :as react]))
 
 (defn error-boundary
   "Creates a React Error Boundary using direct JS interop.

@@ -37,9 +37,11 @@
 
     (:require [cljs-utils.compilers.hicada :refer [html] :include-macros true])
 
-  `cljs-utils.react` requires React through the `react` namespace, which
-  works with `cljsjs/react` (Figwheel) and with the npm `react` package
-  (shadow-cljs). shadow-cljs projects still need `react` installed via npm.
+  `cljs-utils.react` requires the npm `react` module through the `"react"`
+  string require, which works with shadow-cljs and with the standard
+  ClojureScript compiler when JavaScript modules are bundled (for example
+  webpack with `:target :bundle`). Consumer projects must install `react`
+  via npm.
 
   The `config` map only overrides hicada's `:create-element`, keeping its
   other defaults such as `:array-children? false` (multiple children are

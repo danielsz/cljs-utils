@@ -4,33 +4,38 @@ ClojureScript utilities for browser applications and React interop: a
 hiccup-to-React `html` macro, hooks, error boundaries, storage helpers, and
 small development conveniences.
 
-Consumer code requires React directly as `[react :as react]`, so no global
-`js/React` is required. This works with `cljsjs/react` under Figwheel and with
-the npm `react` package under shadow-cljs.
+Consumer code requires React directly as `["react" :as react]` from npm, so no
+global `js/React` is required. This works with shadow-cljs and with the standard
+ClojureScript compiler when JavaScript modules are bundled (for example webpack
+with `:target :bundle`).
 
 ## Installation
 
 Add the dependency to your `deps.edn`:
 
 ```clojure
-org.danielsz/cljs-utils {:mvn/version "1.0.0"}
+org.danielsz/cljs-utils {:mvn/version "1.0.1"}
 ```
 
 ### React dependency
 
-`cljs-utils` resolves React through the `react` namespace, and your own
+`cljs-utils` resolves React through the npm `react` module, and your own
 namespaces should require it directly:
 
 ```clojure
-(:require [react :as react])
+(:require ["react" :as react])
 ```
 
-Use whichever React source matches your build:
+Install React from npm:
 
-- **Figwheel / ClojureScript CLI with cljsjs:** add `cljsjs/react` (and
-  `cljsjs/react-dom` for mounting) to your `:cljs` alias.
-- **shadow-cljs:** install React from npm (`npm install react`). In a browser
-  build, also install `react-dom` and use `react-dom/client` for mounting.
+```sh
+npm install react
+```
+
+In a browser build, also install `react-dom` and use `react-dom/client` for
+mounting. This works with shadow-cljs and with the standard ClojureScript
+compiler when JavaScript modules are bundled (for example webpack with
+`:target :bundle`). Pure cljsjs/Figwheel builds are not supported.
 
 ## The `html` macro
 
@@ -82,8 +87,8 @@ this:
 
 ```clojure
 (ns my.app
-  (:require [react :as react]
-            [react-dom/client :refer [createRoot]]
+  (:require ["react" :as react]
+            ["react-dom/client" :refer [createRoot]]
             [cljs-utils.compilers.hicada :refer [html] :include-macros true]))
 
 (defn mount [el]
@@ -224,8 +229,8 @@ Functions:
 ## Development and Portal
 
 - `cljs-utils.dev` — requires `binaryage/devtools` and installs console
-  formatting/preloads. Use it as a preload in a shadow-cljs or Figwheel
-  development build.
+  formatting/preloads. Use it as a preload in a shadow-cljs or other
+  ClojureScript development build.
 - `cljs-utils.portal` — `(toggle)` opens/closes the Portal web UI and adds or
   removes `tap>` forwarding.
 
